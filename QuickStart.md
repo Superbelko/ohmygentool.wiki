@@ -90,7 +90,7 @@ And that's it, it should produce our fresh new bindings.
 }
 ```
 
-One can refer to [Known issues and clean-ups](Issues.md) section for more info.
+One can refer to [Known issues and clean-ups](https://github.com/Superbelko/ohmygentool/wiki/Issues) section for more info.
 
 # Warning
 **Environment variables in paths not yet supported!**
