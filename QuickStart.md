@@ -1,0 +1,96 @@
+Welcome to gentool quick start!
+
+Let's start using the tool with creating the project.
+
+It is still under development so let's take project file from one of the tests, for example _tests/basic_cpp01/basic.json_
+
+``` json
+{
+    "$schema": "./config-schema.json",
+    "version": 1,
+    "input": {
+        "std": "c++11",
+        "paths": ["../cpp"],
+        "includes": ["../cpp/"],
+        "system": [],
+        "defines": [],
+        "cflags": []
+    },
+    "output": {
+        "path": "generated.d",
+        "target": "dlang",
+        "attr-nogc": false
+    }
+}
+```
+
+At the moment of writting all document sections are required, however as you can see the minimum required is input language standard and paths, and output path and target language.
+
+__Paths__ section decribes what you would like to see in produced bindings, in other words everything that is not on the paths will be ignored.
+
+Now suppose we want to generate bindings for someLib, all you have to do is:
+- Put required macro defines (compiler -D switch)
+- Fill in where to search for headers
+- (Optionally) compiler flags
+
+_For most cases it is ok to ignore compiler flags, unless the project makes use of them for code generation or conditional compilation_
+
+Assume that we saved the library at _/home/usr/cpp/mylib_,
+and it has _include_ and _source_ folders and doesn't have other dependencies.
+
+
+So what we have after these steps 
+
+project.json:
+``` json
+{
+    "$schema": "./config-schema.json",
+    "version": 1,
+    "input": {
+        "std": "c++11",
+        "paths": ["/home/usr/cpp/mylib/include"],
+        "includes": ["/home/usr/cpp/mylib/include"],
+        "system": [],
+        "defines": [],
+        "cflags": []
+    },
+    "output": {
+        "path": "mylib_generated.d",
+        "target": "dlang",
+        "attr-nogc": false
+    }
+}
+```
+
+The first thing is that it does includes itself, this is important because paths is only used by the tool, and not the "compilation" process.
+
+Also note that _system_ and _includes_ sections handled identically, it is safe to ignore _system_ headers section and in fact in future it might be deprecated.
+
+Now after we fill up the required paths and defines let's generate the bindings.
+
+```
+gentool ./project.json
+```
+
+And that's it, it should produce our fresh new bindings.
+
+
+*Please note though it is still under development, so there might be some quirks, issues, bugs, errors and just not yet finished language constructs. In this case it is up to the user to clean up the produced code*
+
+**attr-nogc** - This serves the purpose of marking every function with @nogc on D side. However one can easily do so on module scope level or block level
+
+```d
+@nogc:
+    // .. the rest of the file
+```
+```d
+@nogc
+{
+    // here comes @nogc functions
+}
+```
+
+One can refer to [Known issues and clean-ups](Issues.md) section for more info.
+
+# Warning
+**Environment variables in paths not yet supported!**
