@@ -73,6 +73,9 @@ project.json:
         "path": "mylib_generated.d",
         "target": "dlang",
         "attr-nogc": false,
+        "no-param-refs": false,
+        "skip-bodies": false,
+        "mangle-all": false
     }
 }
 ```
@@ -108,8 +111,10 @@ And that's it, it should produce our fresh new bindings.
 }
 ```
 
-**no-param-refs** - Used to strip **ref** from function parameters that have body available, the reason behind this option is to allow structs and primitives to be used without much PITA until relevant DIP for rvalue refs is implemented. This is *ON by default*. 
+**no-param-refs** - Used to strip **ref** from function parameters that have body available, the reason behind this option is to allow structs and primitives to be used without much PITA until relevant DIP for rvalue refs is implemented.
 
-_(As of v0.0.2 config is only checked for the presence of this option to disable it, no matter if it false or true)_
+**skip-bodies** - Skip inlined functions bodies. Might be useful as code conversion is not yet completed, which means there will always be some manual work after conversion.
+
+**mangle-all** - Writes mangled names to every function. Might be useful as D name mangling interop is not 100% accurate, and in some cases will result in unresolved symbols on link stage.
 
 One can refer to [Known issues and clean-ups](https://github.com/Superbelko/ohmygentool/wiki/Issues) section for more info.
