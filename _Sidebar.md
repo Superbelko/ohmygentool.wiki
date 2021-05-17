@@ -1,9 +1,9 @@
-[Index](Home.md)
+[Index](Home)
 
-[Quick start](QuickStart.md)
+[Quick start](QuickStart)
 
-[What is @pyExtract?](Extract.md)
+[What is @pyExtract?](Extract)
 
-[Known issues & fixes](Issues.md)
+[Known issues & fixes](Issues)
 
-[Architecture & Design](Architecture.md)
+[Architecture & Design](Architecture)
