@@ -1,7 +1,9 @@
-[Index](https://github.com/Superbelko/ohmygentool/wiki/Home)
+[Index](Home.md)
 
-[Quick start](https://github.com/Superbelko/ohmygentool/wiki/QuickStart)
+[Quick start](QuickStart.md)
 
-[What is @pyExtract?](https://github.com/Superbelko/ohmygentool/wiki/Extract)
+[What is @pyExtract?](Extract.md)
 
-[Known issues & fixes](https://github.com/Superbelko/ohmygentool/wiki/Issues)
+[Known issues & fixes](Issues.md)
+
+[Architecture & Design](Architecture.md)

@@ -117,4 +117,4 @@ And that's it, it should produce our fresh new bindings.
 
 **mangle-all** - Writes mangled names to every function. Might be useful as D name mangling interop is not 100% accurate, and in some cases will result in unresolved symbols on link stage.
 
-One can refer to [Known issues and clean-ups](https://github.com/Superbelko/ohmygentool/wiki/Issues) section for more info.
+One can refer to [Known issues and clean-ups](Issues.md) section for more info.
