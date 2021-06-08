@@ -59,3 +59,8 @@ Now it should generate bindings and write it under `C:\cpp\imgui\imgui_gen.d`
 ### Final note:
 There are many factors that will impact final result, availability of headers, macro definitions, compiler flags...  
 If anything was incorrectly configured it may affect quality of produced output because now basically compiler has to guess what it supposed to do.
+
+More info about cross compiling setup  
+https://stackoverflow.com/questions/23248989/clang-c-cross-compiler-generating-windows-executable-from-mac-os-x
+
+Of cource on Windows it is just easier to get regular build without all this hassle.
